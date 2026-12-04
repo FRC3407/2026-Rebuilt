@@ -162,12 +162,13 @@ public final class Constants {
         public static final double hubHeight = Units.inchesToMeters(72);
         public static final double hubDiameter = Units.inchesToMeters(41.7); // MINIMUM diameter of the hub funnel
         public static final double hubRadius = hubDiameter / 2;
+        public static final double maxShooterSpeed = 6000;
     }
 
     public static final class IntakeConstants {
         /** All Neo */
         public static final int kIntakeCanId = 11;
         public static final int kDeployLeftCanId = 10;
-        public static final int deployAngle = 200;
+        public static final int deployAngle = 159;
     }
 }
