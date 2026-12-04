@@ -6,6 +6,7 @@ import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
 import edu.wpi.first.wpilibj2.command.Command;
 import frc.robot.subsystems.DriveSubsystem;
 import frc.robot.subsystems.ShooterSubsystem;
+import frc.robot.Constants.ShooterConstants;
 
 public class AnotherAutoShootCommand extends Command {
 
@@ -51,6 +52,14 @@ public class AnotherAutoShootCommand extends Command {
             System.out.println("up to speed");
             shooterSubsystem.setSpindexerSpeed(1);
             shooterSubsystem.setAgitatorSpeed(1);
+        }
+        else{
+            //need to test if this max shooter speed cosntant is accurate
+            if(shooterSubsystem.getShooterSpeed() > ShooterConstants.maxShooterSpeed){ 
+                System.out.println("shooter at maximum speed");
+                shooterSubsystem.setSpindexerSpeed(1);
+                shooterSubsystem.setAgitatorSpeed(1);
+            }
         }
     }
 
