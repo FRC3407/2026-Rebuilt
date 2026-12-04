@@ -36,7 +36,7 @@ public class VisionSubsystem extends SubsystemBase {
         this.driveSubsystem = driveSubsystem;
         this.tagLayout = AprilTagFieldLayout.loadField(VisionConstants.kFieldLayout);
 
-        // Portside
+        // Portside //changed the names of the cameras to match the ca,eras in the web menu
         cameraList.add(new PhotonVisionCamera("Arducam_OV9281_USB_Camera", this.tagLayout, new Transform3d(
                 new Translation3d(
                         Units.inchesToMeters(-3.5), // 3.5" backwards
