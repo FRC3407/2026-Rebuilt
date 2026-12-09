@@ -32,7 +32,6 @@ import frc.robot.commands.ShootTestCommand;
 import frc.robot.commands.ShooterCommand;
 import frc.robot.commands.StopDeployCommand;
 import frc.robot.commands.TargetCommand;
-import frc.robot.commands.VisionTestCommand;
 import frc.robot.commands.AnotherAutoShootCommand;
 import frc.robot.commands.AutonomousTargetCommand;
 import frc.robot.commands.DeployCommand;
@@ -58,7 +57,6 @@ public class RobotContainer {
     public final ShooterSubsystem m_shooter;
     public final IntakeSubsystem m_intake;
     public final LightsSubsystem m_lights;
-    public final VisionTestCommand ggg;
     // The driver's controllers
     private final CommandJoystick leftJoystick = new CommandJoystick(OIConstants.kLeftJoystickPort);
     private final CommandJoystick rightJoystick = new CommandJoystick(OIConstants.kRightJoystickPort);
@@ -86,7 +84,6 @@ public class RobotContainer {
         m_shooter = new ShooterSubsystem();
         m_intake = new IntakeSubsystem();
         m_lights = new LightsSubsystem(m_vision, m_shooter, m_robotDrive);
-        ggg = new VisionTestCommand(m_vision);
         autoChooser = configureAutonomous();
         configureButtonBindings();
         configureDashboard();
