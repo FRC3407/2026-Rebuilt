@@ -7,6 +7,7 @@ import edu.wpi.first.apriltag.AprilTag;
 import edu.wpi.first.apriltag.AprilTagFieldLayout;
 import edu.wpi.first.math.geometry.*;
 import edu.wpi.first.math.util.Units;
+import edu.wpi.first.networktables.BooleanPublisher;
 import edu.wpi.first.networktables.NetworkTableEntry;
 import edu.wpi.first.networktables.NetworkTableInstance;
 import edu.wpi.first.networktables.StringPublisher;
@@ -26,18 +27,28 @@ public class VisionSubsystem extends SubsystemBase {
 
     private final DebouncedBoolean isTargetVisible = new DebouncedBoolean(200L);
     private final DriveSubsystem driveSubsystem;
-    public final NetworkTableEntry apriltagsVisibleDisplay = SmartDashboard.getEntry("VisionSubsystem/AprilTagsVisible");
+    public final NetworkTableEntry apriltagsVisibleDisplay = SmartDashboard
+            .getEntry("VisionSubsystem/AprilTagsVisible");
     public final NetworkTableEntry periodicTimeDisplay = SmartDashboard.getEntry("VisionSubsystem/periodicTime");
-    public final StringPublisher apriltagLogger = NetworkTableInstance.getDefault().getStringTopic("VisionSubsystem/periodicTime").publish();
+    public final StringPublisher apriltagLogger = NetworkTableInstance.getDefault()
+            .getStringTopic("VisionSubsystem/periodicTime").publish();
     public final List<VisionCamera> cameraList = new ArrayList<>();
     protected final AprilTagFieldLayout tagLayout;
+
+    public final BooleanPublisher leftCameraLogger = NetworkTableInstance.getDefault()
+            .getBooleanTopic("VisionSubsystem/leftCameraOnline").publish();
+    public final BooleanPublisher rightCameraLogger = NetworkTableInstance.getDefault()
+            .getBooleanTopic("VisionSubsystem/rightCameraOnline").publish();
+    public final BooleanPublisher targetVisibleLogger = NetworkTableInstance.getDefault()
+            .getBooleanTopic("VisionSubsystem/isTargetVisible").publish();
 
     public VisionSubsystem(DriveSubsystem driveSubsystem) {
         this.driveSubsystem = driveSubsystem;
         this.tagLayout = AprilTagFieldLayout.loadField(VisionConstants.kFieldLayout);
 
-        // Portside //changed the names of the cameras to match the ca,eras in the web menu
-        cameraList.add(new PhotonVisionCamera("Arducam_OV9281_USB_Camera", this.tagLayout, new Transform3d(
+        // Portside //changed the names of the cameras to match the ca,eras in the web
+        // menu
+        cameraList.add(new PhotonVisionCamera("Left_Camera", this.tagLayout, new Transform3d(
                 new Translation3d(
                         Units.inchesToMeters(-3.5), // 3.5" backwards
                         Units.inchesToMeters(12.0), // 12" left
@@ -46,9 +57,9 @@ public class VisionSubsystem extends SubsystemBase {
                         Rotation2d.fromDegrees(0).getRadians(), // roll
                         Rotation2d.fromDegrees(0.0).getRadians(), // pitch
                         Rotation2d.fromDegrees(90.0).getRadians())))); // yaw
-        
+
         // Starboard camera
-        cameraList.add(new PhotonVisionCamera("Arducam_OV9281_USB_Camera (1)", this.tagLayout, new Transform3d(
+        cameraList.add(new PhotonVisionCamera("Right_Camera", this.tagLayout, new Transform3d(
                 new Translation3d(
                         Units.inchesToMeters(-3.5), // 3.5" backwards
                         Units.inchesToMeters(-12.0), // 12" right
@@ -57,7 +68,7 @@ public class VisionSubsystem extends SubsystemBase {
                         Rotation2d.fromDegrees(0).getRadians(), // roll
                         Rotation2d.fromDegrees(0.0).getRadians(), // pitch
                         Rotation2d.fromDegrees(-90.0).getRadians())))); // yaw
-                        
+
     }
 
     @Override
@@ -80,6 +91,12 @@ public class VisionSubsystem extends SubsystemBase {
         isTargetVisible.set(targetFound);
         apriltagsVisibleDisplay.setBoolean(isTargetVisible.get());
         periodicTimeDisplay.setInteger(Math.round(1000 * (Timer.getFPGATimestamp() - time)));
+
+        if (cameraList.size() >= 2) {
+            leftCameraLogger.set(cameraList.get(0).isConnected());
+            rightCameraLogger.set(cameraList.get(1).isConnected());
+            targetVisibleLogger.set(isTargetVisible.get());
+        }
     }
 
     /**
