@@ -30,8 +30,7 @@ public class VisionSubsystem extends SubsystemBase {
     public final NetworkTableEntry apriltagsVisibleDisplay = SmartDashboard
             .getEntry("VisionSubsystem/AprilTagsVisible");
     public final NetworkTableEntry periodicTimeDisplay = SmartDashboard.getEntry("VisionSubsystem/periodicTime");
-    public final StringPublisher apriltagLogger = NetworkTableInstance.getDefault()
-            .getStringTopic("VisionSubsystem/periodicTime").publish();
+    public final StringPublisher visionLogger = NetworkTableInstance.getDefault().getStringTopic("VisionSubsystem/visionLog").publish();
     public final List<VisionCamera> cameraList = new ArrayList<>();
     protected final AprilTagFieldLayout tagLayout;
 
@@ -83,7 +82,7 @@ public class VisionSubsystem extends SubsystemBase {
                     driveSubsystem.addVisionMeasurement(
                             estimatedRobotPose.pose2d,
                             estimatedRobotPose.timestampSeconds);
-                    apriltagLogger.set(visionCamera.toString());
+                    visionLogger.set(visionCamera.toString());
                 }
                 visionCamera.setPrevTimestamp(estimatedRobotPose.timestampSeconds);
             }
